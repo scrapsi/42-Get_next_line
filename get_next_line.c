@@ -6,48 +6,50 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:10:24 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/27 11:51:06 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:50:29 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
+char	*check_temp(char *temp)
+{
+	
+}
+
 char	*get_next_line(int fd)
 {
-	static int	i;
-	static int	j;
-	static char	*buffer;
-	char		*dest;
+	static char *temp;
+	char	*buffer;
+	int		bytes;
+	int		i;
 
-	if (i == 0)
+	buffer = NULL;
+	i = 0;
+	if (!buffer)
 	{
-		buffer = malloc(BUFFER_SIZE);
+		buffer = malloc(BUFFER_SIZE + 1);
 		if (!buffer)
 			return (NULL);
-		read(fd, buffer, BUFFER_SIZE);
+		buffer[BUFFER_SIZE + 1] = '\0';
 	}
-	while (i < BUFFER_SIZE && buffer[i] && buffer[i] != '\n')
-		i++;
-	if (i < BUFFER_SIZE && buffer[i] == '\n')
-		i++;
-	if (buffer[i] == '\0' || i >= BUFFER_SIZE)
-		return (NULL);
-	dest = malloc(i);
-	ft_memcpy(dest, buffer + j, i);
-	j = i;
-	return (dest);
+	temp = NULL;
+	while (!ft_strchr(buffer, '\n'))
+	{
+		bytes = read(fd, buffer, BUFFER_SIZE);
+		temp = ft_strjoin(temp, buffer);
+		check_temp(temp);
+		printf("%s\n", temp);
+	}
+	
+	return (NULL);
 }
 int	main(void)
 {
-	char	*line;
-	int		fd;
+	int fd;
 
 	fd = open("test", O_RDONLY);
-	while (line = get_next_line(fd))
-	{
-		if (line == NULL)
-			return (0);
-		printf("%s", line);
-        printf("\n");
-	}
+	get_next_line(fd);
+	get_next_line(fd);
+	get_next_line(fd);
 }
