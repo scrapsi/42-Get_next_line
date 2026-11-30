@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:23:51 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/30 16:42:30 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:56:37 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,8 +74,8 @@ size_t	ft_strlen(const char *s)
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
-	size_t i;
-	size_t l_src;
+	size_t	i;
+	size_t	l_src;
 
 	i = 0;
 	l_src = ft_strlen(src);
@@ -110,9 +110,9 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 }
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	char	*str;
-	size_t	l_s1;
-	size_t	l_s2;
+	char *str;
+	size_t l_s1;
+	size_t l_s2;
 
 	if (!s1)
 		return (ft_strdup(s2));
