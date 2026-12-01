@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 13:15:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/01 11:52:00 by baantoin         ###   ########.fr       */
+/*   Created: 2026/12/01 14:52:10 by baantoin          #+#    #+#             */
+/*   Updated: 2026/12/01 15:09:59 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,19 +17,10 @@
 #  define BUFFER_SIZE 1024
 # endif
 
-# include <fcntl.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
 char	*get_next_line(int fd);
-int		ft_strchr(const char *s, int c);
-char	*ft_strdup(const char *s);
-char	*ft_substr(const char *s, unsigned int start, size_t len);
-size_t	ft_strlen(const char *s);
-size_t	ft_strlcpy(char *dst, const char *src, size_t size);
-void	*ft_memcpy(void *dest, const void *src, size_t n);
-char	*ft_strjoin(char const *s1, char const *s2);
-size_t	ft_strlcat(char *dst, const char *src, size_t size);
+int		gnl_strchr(char *temp);
 
 #endif

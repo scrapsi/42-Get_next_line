@@ -5,106 +5,104 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 13:10:24 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/01 13:35:10 by baantoin         ###   ########.fr       */
+/*   Created: 2026/12/01 14:51:01 by baantoin          #+#    #+#             */
+/*   Updated: 2026/12/01 16:23:16 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include <fcntl.h> //remove
+#include <stdio.h> //remove
 
-char	*extract_line(char *temp)
+int	gnl_strchr(char *temp)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (temp[i] && temp[i] != '\n')
-		i++;
-	if (temp[i] == '\n')
-		i++;
-	return (ft_substr(temp, 0, i));
-}
-
-static char	*trim_temp(char *temp)
-{
-	size_t	i;
-	char	*rest;
-
-	i = 0;
-	while (temp[i] && temp[i] != '\n')
-		i++;
-	if (!temp[i])
+	while (temp[i])
 	{
-		free(temp);
-		return (NULL);
+		if (temp[i] == '\n')
+			return (0);
+		i++;
 	}
-	rest = ft_strdup(temp + i + 1);
-	free(temp);
-	return (rest);
+	return (1);
 }
 
-char	*free_error(char *buffer, char *temp)
+char	*gnl_strjoin(char *temp, char const *buffer)
 {
-	free(buffer);
-	free(temp);
-	temp = NULL;
-	return (NULL);
+	char	*strjoined;
+	size_t	i;
+	size_t	j;
+	size_t	l_temp;
+	size_t	l_buffer;
+
+	l_temp = 0;
+	l_buffer = 0;
+	i = -1;
+	j = -1;
+	while (temp[l_temp])
+		l_temp++;
+	while (buffer[l_buffer])
+		l_buffer++;
+	strjoined = malloc(sizeof(char) * (l_temp + l_buffer + 1));
+	if (strjoined == NULL)
+		return (NULL);
+	while (temp[++i])
+		strjoined[i] = temp[i];
+	while (buffer[++j])
+		strjoined[i + j] = buffer[j];
+	strjoined[l_temp + l_buffer] = '\0';
+	return (strjoined);
 }
 
-char	*verif_bytes(size_t bytes_read, char **temp)
+char	*gnl_read_buffer(char *buffer, int fd)
 {
-	char	*line;
+	static char	*temp;
+	char		*line;
+	char		*strjoined;
+	size_t		bytes;
 
-	if (bytes_read == 0)
+	bytes = 1;
+	while (!temp || !gnl_strchr(temp))
 	{
-		if (!*temp)
+		bytes = read(fd, buffer, BUFFER_SIZE);
+		if (bytes < 0)
+		{
+			free(buffer);
 			return (NULL);
-		line = extract_line(*temp);
-		free(*temp);
-		*temp = NULL;
-		return (line);
+		}
+		buffer[bytes] = '\0';
+		strjoined = gnl_strjoin(temp, buffer);
 	}
-	if (!*temp)
-		return (NULL);
-	line = extract_line(*temp);
-	*temp = trim_temp(*temp);
-	return (line);
+	free(buffer);
+	return (NULL);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*temp;
-	char		*temp_joined;
-	char		*buffer;
-	size_t		bytes_read;
+	char	*buffer;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (!fd || BUFFER_SIZE <= 0)
 		return (NULL);
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc(BUFFER_SIZE);
 	if (!buffer)
 		return (NULL);
-	bytes_read = 1;
-	while (bytes_read > 0 && (!temp || !ft_strchr(temp, '\n')))
-	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read < 0)
-			return (free_error(buffer, temp));
-		buffer[bytes_read] = '\0';
-		temp_joined = ft_strjoin(temp, buffer);
-		if (!temp_joined)
-			return (free_error(buffer, temp));
-		free(temp);
-		temp = temp_joined;
-	}
-	free(buffer);
-	return (verif_bytes(bytes_read, &temp));
+	gnl_read_buffer(buffer, fd);
+	return (NULL);
 }
 
-int	main(void)
+/* int	main(void)
 {
-	int fd;
-	char *line;
-	fd = open("test", O_RDONLY);
-	line = get_next_line(fd);
-	printf("%s", line);
-	free(line);
-} 
+	char	*res;
+	char	*temp;
+	char	*buffer;
+	int		fd;
+
+	temp = "test";
+	buffer = "test";
+	res = NULL;
+	fd = open("test_edges.txt", O_RDONLY);
+	res = gnl_strjoin(temp, buffer);
+	printf("final res :%s\n", res);
+	return (0);
+} */
