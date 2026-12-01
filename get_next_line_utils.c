@@ -6,13 +6,30 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:23:51 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/30 16:56:37 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:17:20 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_strchr(const char *s, int c)
+void	*ft_memset(void *s, int c, size_t n)
+{
+	unsigned char	*ptr;
+	unsigned char	value;
+	size_t			i;
+
+	ptr = (unsigned char *)s;
+	value = (unsigned char)c;
+	i = 0;
+	while (i < n)
+	{
+		ptr[i] = value;
+		i++;
+	}
+	return (s);
+}
+
+int	ft_strchr(const char *s, int c)
 {
 	int	i;
 
@@ -20,10 +37,10 @@ char	*ft_strchr(const char *s, int c)
 	while ((unsigned char)s[i] != (unsigned char)c)
 	{
 		if (s[i] == '\0')
-			return (NULL);
+			return (0);
 		i++;
 	}
-	return ((char *)&s[i]);
+	return (1);
 }
 
 char	*ft_strdup(const char *s)
