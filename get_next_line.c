@@ -6,13 +6,11 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:51:01 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/01 20:38:48 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:06:23 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <fcntl.h> //remove
-#include <stdio.h> //remove
 
 char	*gnl_read_buffer(char *temp, char *buffer, int fd)
 {
