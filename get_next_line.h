@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:52:10 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/01 15:09:59 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:37:34 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,11 @@
 # include <unistd.h>
 
 char	*get_next_line(int fd);
+char	*gnl_read_buffer(char *temp, char *buffer, int fd);
+char	*gnl_strjoin(char *temp, char const *buffer);
+char	*gnl_get_line(char *temp);
+char	*gnl_get_rest(char *temp);
+char	*gnl_free(char **temp);
 int		gnl_strchr(char *temp);
 
 #endif
