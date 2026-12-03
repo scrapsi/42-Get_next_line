@@ -31,7 +31,7 @@ The reading process works as follows:
 5. **Remaining content:** Any content after the returned line is saved for the next call.
 6. **Memory management:** Temporary allocations are freed when they are no longer needed.
 
-If the end of the file is reached, the remaining content is returned as the last line, if any. Once everything has been read, the function returns `NULL`.
+If the end of the file is reached, the remaining content is returned as the last line. Once everything has been read, the function returns `NULL`.
 
 ### Project functions
 
