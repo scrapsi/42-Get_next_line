@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:51:01 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/02 12:15:21 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:29:22 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,16 +118,18 @@ char	*gnl_get_rest(char *temp)
 
 int	main(void)
 {
-	int	fd;
-	int	i;
+	int fd;
+	int i;
+	char *line;
 
 	i = 0;
 	fd = open("test_edges.txt", O_RDONLY);
-	while (i < 10)
-	{
-		printf("%s", get_next_line(fd));
-		i++;
-	}
+	line = get_next_line(fd);
+	free(line);
+	line = get_next_line(fd);
+	free(line);
+	line = get_next_line(fd);
+	free(line);
 	close(fd);
 	return (0);
 } */
