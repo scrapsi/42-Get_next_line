@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:34:49 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/02 12:10:55 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:46:03 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,14 @@ int	gnl_strchr(char *temp)
 
 	i = 0;
 	if (!temp)
-		return (1);
+		return (0);
 	while (temp[i])
 	{
 		if (temp[i] == '\n')
-			return (0);
+			return (1);
 		i++;
 	}
-	return (1);
+	return (0);
 }
 
 char	*gnl_strjoin(char *temp, char const *buffer)

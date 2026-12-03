@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:33:23 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/03 11:38:59 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:46:51 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*gnl_read_buffer(char *temp, char *buffer, int fd)
 	ssize_t	bytes;
 
 	bytes = 1;
-	while (bytes > 0 && gnl_strchr(temp))
+	while (bytes > 0 && !gnl_strchr(temp))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
