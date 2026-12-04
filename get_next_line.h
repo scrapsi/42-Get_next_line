@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:52:10 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/02 12:02:04 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/04 08:28:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ char	*gnl_strjoin(char *temp, char const *buffer);
 char	*gnl_get_line(char *temp);
 char	*gnl_get_rest(char *temp);
 char	*gnl_free(char *temp);
-int		gnl_strchr(char *temp);
+int		gnl_has_newline(char *temp);
 
 #endif

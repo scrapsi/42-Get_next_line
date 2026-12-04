@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:34:49 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/03 11:46:03 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/04 08:28:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	gnl_strchr(char *temp)
+int	gnl_has_newline(char *temp)
 {
 	int	i;
 

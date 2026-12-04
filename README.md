@@ -42,7 +42,7 @@ If the end of the file is reached, the remaining content is returned as the last
 | `gnl_get_line` | Extracts the next line, including the newline character when present. |
 | `gnl_get_rest` | Extracts and saves the remaining content for the next call. |
 | `gnl_strjoin` | Allocates and concatenates two strings. |
-| `gnl_strchr` | Checks whether the stored content contains a newline character. |
+| `gnl_has_newline` | Checks whether the stored content contains a newline character. |
 | `gnl_free` | Frees the stored content and resets the pointer. |
 
 ## Instructions

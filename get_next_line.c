@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:51:01 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/03 11:50:58 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/04 08:28:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*gnl_read_buffer(char *temp, char *buffer, int fd)
 	ssize_t	bytes;
 
 	bytes = 1;
-	while (bytes > 0 && !gnl_strchr(temp))
+	while (bytes > 0 && !gnl_has_newline(temp))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
@@ -112,24 +112,3 @@ char	*gnl_get_rest(char *temp)
 	free(temp);
 	return (rest);
 }
-
-/* #include <fcntl.h>
-#include <stdio.h>
-
-int	main(void)
-{
-	int fd;
-	int i;
-	char *line;
-
-	i = 0;
-	fd = open("test_edges.txt", O_RDONLY);
-	line = get_next_line(fd);
-	free(line);
-	line = get_next_line(fd);
-	free(line);
-	line = get_next_line(fd);
-	free(line);
-	close(fd);
-	return (0);
-} */
